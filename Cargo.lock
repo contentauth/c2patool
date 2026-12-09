@@ -451,7 +451,7 @@ dependencies = [
 [[package]]
 name = "c2pa"
 version = "0.93.0-dev"
-source = "git+https://github.com/contentauth/c2pa-rs?branch=main#8b7714564ae7b01d7064b50d0fb54e3a07a457c2"
+source = "git+https://github.com/contentauth/c2pa-rs?branch=main#f0d70a49047ba68f91c10914ffa2b656cd25979e"
 dependencies = [
  "asn1-rs",
  "async-generic",
@@ -540,7 +540,7 @@ dependencies = [
 [[package]]
 name = "c2pa_http"
 version = "0.93.0-dev"
-source = "git+https://github.com/contentauth/c2pa-rs?branch=main#8b7714564ae7b01d7064b50d0fb54e3a07a457c2"
+source = "git+https://github.com/contentauth/c2pa-rs?branch=main#f0d70a49047ba68f91c10914ffa2b656cd25979e"
 dependencies = [
  "async-trait",
  "http",
@@ -1331,7 +1331,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -3027,7 +3027,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -3367,7 +3367,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -3953,7 +3953,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
