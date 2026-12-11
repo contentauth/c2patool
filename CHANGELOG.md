@@ -12,6 +12,7 @@ _11 December 2026_
 
 ### Fixed
 
+* Bump c2pa dependency to 0.92.8
 * Backport dependency audit fixes to stable ([#408](https://github.com/contentauth/c2patool/pull/408))
 
 ## [0.29.0](https://github.com/contentauth/c2patool/compare/v0.28.6...v0.29.0)
