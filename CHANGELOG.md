@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.29.1](https://github.com/contentauth/c2patool/compare/v0.29.0...v0.29.1)
+_11 December 2026_
+
+### Fixed
+
+* Bump c2pa dependency to 0.92.8
+* Backport dependency audit fixes to stable ([#408](https://github.com/contentauth/c2patool/pull/408))
+
 ## [0.29.0](https://github.com/contentauth/c2patool/compare/v0.28.6...v0.29.0)
 _12 November 2026_
 
