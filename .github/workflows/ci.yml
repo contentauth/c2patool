@@ -38,7 +38,7 @@ jobs:
   # tier picking up cross-platform or MSRV coverage -- so both are in the
   # required gate directly (matching how tier-1b.yml combines `os` and
   # `rust_version: [stable, 1.96.0]` upstream). Coverage is collected on just
-  # the ubuntu+stable leg to avoid six redundant/conflicting Codecov uploads
+  # the ubuntu+stable leg to avoid eight redundant/conflicting Codecov uploads
   # for the same run.
   tests-cli:
     name: Unit tests
@@ -47,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
         rust_version: [stable, "1.96.0"] # keep in sync with Cargo.toml's rust-version
 
     steps:
