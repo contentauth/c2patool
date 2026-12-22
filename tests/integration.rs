@@ -687,13 +687,60 @@ fn tool_sign_image_with_cawg_data() -> Result<(), Box<dyn Error>> {
 #[test]
 // c2patool --crjson C.jpg
 fn tool_read_image_crjson() -> Result<(), Box<dyn Error>> {
-    Command::new(cargo::cargo_bin!("c2patool"))
-        .arg("--crjson")
-        .arg(fixture_path(TEST_IMAGE_WITH_MANIFEST))
-        .assert()
-        .success()
-        .stdout(str::contains("\"jsonGenerator\""))
-        .stdout(str::contains("https://c2pa.org/crjson"));
+    let settings_dir = tempdir()?;
+    let settings_path = settings_dir.path().join("settings.toml");
+
+    for strict_v1 in [false, true] {
+        fs::write(
+            &settings_path,
+            format!("[verify]\nstrict_v1_validation = {strict_v1}\n"),
+        )?;
+
+        let native_output = Command::new(cargo::cargo_bin!("c2patool"))
+            .arg("--settings")
+            .arg(&settings_path)
+            .arg("--detailed")
+            .arg(fixture_path(TEST_IMAGE_WITH_MANIFEST))
+            .assert()
+            .success()
+            .get_output()
+            .stdout
+            .clone();
+
+        let native: Value = serde_json::from_slice(&native_output)?;
+        let expected_version = native["validation_results"]["specVersion"]
+            .as_str()
+            .expect("native validator specification version");
+
+        let output = Command::new(cargo::cargo_bin!("c2patool"))
+            .arg("--settings")
+            .arg(&settings_path)
+            .arg("--crjson")
+            .arg(fixture_path(TEST_IMAGE_WITH_MANIFEST))
+            .assert()
+            .success()
+            .stdout(str::contains("\"jsonGenerator\""))
+            .stdout(str::contains("https://c2pa.org/crjson"))
+            .get_output()
+            .stdout
+            .clone();
+
+        let report: Value = serde_json::from_slice(&output)?;
+        let manifests = report["manifests"].as_array().expect("crJSON manifests");
+        assert!(!manifests.is_empty());
+        assert!(manifests
+            .iter()
+            .any(|manifest| manifest["claim"].is_object()));
+
+        for manifest in manifests {
+            assert_eq!(
+                manifest["validationResults"]["specVersion"].as_str(),
+                Some(expected_version),
+                "strict_v1_validation={strict_v1}"
+            );
+        }
+    }
+
     Ok(())
 }
 

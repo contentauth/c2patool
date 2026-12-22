@@ -451,7 +451,7 @@ dependencies = [
 [[package]]
 name = "c2pa"
 version = "0.93.0-dev"
-source = "git+https://github.com/contentauth/c2pa-rs?branch=main#a55312027c089b961e05f3630a6bb9048d55489c"
+source = "git+https://github.com/contentauth/c2pa-rs?branch=main#29acc00234e300d548d87a2bd9405879ea80137d"
 dependencies = [
  "asn1-rs",
  "async-generic",
@@ -540,7 +540,7 @@ dependencies = [
 [[package]]
 name = "c2pa_http"
 version = "0.93.0-dev"
-source = "git+https://github.com/contentauth/c2pa-rs?branch=main#a55312027c089b961e05f3630a6bb9048d55489c"
+source = "git+https://github.com/contentauth/c2pa-rs?branch=main#29acc00234e300d548d87a2bd9405879ea80137d"
 dependencies = [
  "async-trait",
  "http",
