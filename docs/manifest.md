@@ -89,4 +89,22 @@ For actual use, provide a permanent key and certificate in the manifest definiti
 }
 ```
 
+## Training and data mining assertion
 
+To state whether an asset may be used for AI training, generative AI training, AI inference, or data mining, add a `cawg.training-mining` assertion to the `assertions` array of the manifest definition. Each entry of the [CAWG Training and Data Mining Assertion](https://cawg.io/training-and-data-mining/1.1/) takes a `use` of `allowed`, `notAllowed`, or `constrained`. The assertion below allows none of the four uses:
+
+```json
+{
+  "label": "cawg.training-mining",
+  "data": {
+    "entries": {
+      "cawg.ai_generative_training": { "use": "notAllowed" },
+      "cawg.ai_inference": { "use": "notAllowed" },
+      "cawg.ai_training": { "use": "notAllowed" },
+      "cawg.data_mining": { "use": "notAllowed" }
+    }
+  }
+}
+```
+
+For a description of each entry and an example of a `constrained` entry, see [CAWG training and data mining assertion](https://opensource.contentauthenticity.org/docs/manifest/writing/assertions-actions#cawg-training-and-data-mining-assertion).
